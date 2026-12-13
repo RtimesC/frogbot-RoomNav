@@ -1081,3 +1081,11 @@ ros2 run roomnav_bridge replay_m4 ~/projects/room-sign-guided-navigation/outputs
 ```
 
 To receive messages, subscribe to `/roomnav/status` and `/roomnav/diagnostics` in the same domain before replay. See the [package guide](../src/roomnav/roomnav_bridge/README.md).
+
+### RoomNav M5.0B recorded video inference (development host only)
+
+Use the local ROS environment above. Set VIDEO to a local file, provision the model caches and select an unused log path. Publish OCR text in a local-only domain.
+
+```bash
+ros2 run roomnav_bridge video_m4 "${VIDEO:?set VIDEO first}" --target LSS119 --stride 15 --device cpu --output "$(mktemp -d)/episode.jsonl"
+```

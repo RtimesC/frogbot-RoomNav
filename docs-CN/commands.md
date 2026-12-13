@@ -1085,3 +1085,11 @@ ros2 run roomnav_bridge replay_m4 ~/projects/room-sign-guided-navigation/outputs
 ```
 
 如需接收消息，先在同一域订阅 `/roomnav/status` 和 `/roomnav/diagnostics`。详见[回放说明](../src/roomnav/roomnav_bridge/README.md)。
+
+### RoomNav M5.0B 真实录像推理（仅开发机）
+
+沿用上方 ROS 环境，设置 VIDEO 为本地视频路径，准备模型缓存和新日志路径。录像中的 OCR 文本只允许在本机域发布。
+
+```bash
+ros2 run roomnav_bridge video_m4 "${VIDEO:?set VIDEO first}" --target LSS119 --stride 15 --device cpu --output "$(mktemp -d)/episode.jsonl"
+```
