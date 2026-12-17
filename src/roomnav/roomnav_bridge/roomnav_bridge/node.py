@@ -5,6 +5,7 @@ import math
 from pathlib import Path
 import sys
 import time
+import uuid
 
 import rclpy
 from rclpy.duration import Duration
@@ -33,6 +34,7 @@ def main():
     parser.add_argument("--interval", type=seconds, default=0.05, help="Seconds between events")
     parser.add_argument("--wait", type=seconds, default=0, help="Wait for a reader on each topic")
     args = parser.parse_args(remove_ros_args(sys.argv)[1:])
+    run_id = uuid.uuid4().hex
     rclpy.init()
     node = rclpy.create_node("roomnav_replay")
     status = node.create_publisher(String, "/roomnav/status", 256)
@@ -43,7 +45,7 @@ def main():
             if time.monotonic() >= deadline:
                 raise TimeoutError("Missing status or diagnostics subscriber")
             rclpy.spin_once(node, timeout_sec=0.05)
-        summary, events = load_episode(args.root, args.episode)
+        summary, events = load_episode(args.root, args.episode, run_id=run_id)
         publish(diagnostics, dict(summary, phase="verified"))
         for event in events:
             if not rclpy.ok():
@@ -61,7 +63,7 @@ def main():
     except Exception as exc:
         if rclpy.ok():
             publish(diagnostics, dict(schema="roomnav.replay.v1", mode="replay",
-                                      phase="error", error=str(exc), motion_authorized=False))
+                                      phase="error", run_id=run_id, error=str(exc), motion_authorized=False))
             diagnostics.wait_for_all_acked(Duration(seconds=2))
             node.get_logger().error(str(exc))
         return 1

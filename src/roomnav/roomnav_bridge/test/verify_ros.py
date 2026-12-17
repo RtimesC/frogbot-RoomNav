@@ -43,6 +43,7 @@ def run(node, root, path, expected=None):
                 if not expected:
                     assert proc.returncode != 0 and not received, detail
                     assert [d["phase"] for d in diagnostics] == ["error"], detail
+                    assert diagnostics[0]["run_id"] and not diagnostics[0]["motion_authorized"]
                     print("PASS invalid log rejected before first publication:", path.name)
                     return
                 assert proc.returncode == 0, detail
@@ -53,34 +54,39 @@ def run(node, root, path, expected=None):
         for sub in subs:
             node.destroy_subscription(sub)
 
-    count, policy = expected
+    count, policy, frames, terminal, reason = expected
     assert topics - {"/rosout", "/parameter_events"} == {
         "/roomnav/status", "/roomnav/diagnostics"
     }, topics
     assert [d["phase"] for d in diagnostics] == ["verified", "complete"], diagnostics
     summary = diagnostics[-1]
-    assert summary["terminal"] == "FAILED" and summary["reason"] == "simulation_frame_budget"
-    assert summary["events"] == count and summary["frames"] == 64
+    assert (summary["terminal"], summary["reason"]) == (terminal, reason)
+    assert summary["events"] == count and summary["frames"] == frames
     assert summary["policy"] == policy
     assert len(received) == count, len(received)
-    assert sum(e["event"] == "frame" for e in received) == 64
+    assert sum(e["event"] == "frame" for e in received) == frames
     assert all(e["run_id"] == summary["run_id"] and e["mode"] == "replay"
                and e["motion_authorized"] is False for e in diagnostics + received)
     rows = [json.loads(line) for line in path.read_text().splitlines()]
-    frame_id = None
+    assert summary["target"] == rows[1]["output"]["target"]
+    frame_id, source_s, clock = None, None, "unknown"
     events = [r for r in rows[1:] if "output" in r]
     assert len(events) == count
     for seq, (event, row) in enumerate(zip(received, events), 1):
         cmd = row["input"]
         if cmd["type"] == "frame":
             frame_id = cmd["perception"]["frame"]["frame_id"]
+            source = cmd.get("source_frame")
+            source_s = source["timestamp_s"] if source else None
+            clock = cmd.get("capture_clock") or ("source_pts" if source else "unknown")
+        assert (event["source_s"], event["capture_clock"]) == (source_s, clock), seq
         assert (event["seq"], event["event"], event["event_s"], event["frame_id"]) == (
             seq, cmd["type"], cmd["at_s"], frame_id)
         assert event["published_monotonic_ns"] >= event["received_monotonic_ns"]
         for key in ("state", "active_track", "active_landmark", "advice",
                     "target", "failure_reason", "motion_authorized"):
             assert event[key] == row["output"][key], (seq, key)
-    print(f"PASS {policy}: {count} matched events, 64 frames, 0 authorized, "
+    print(f"PASS {policy}: {count} matched events, {frames} frames, 0 authorized, "
           f"worker Python {summary['worker_python']}, topics {sorted(topics)}")
     return summary["run_id"]
 
@@ -98,9 +104,14 @@ def main():
         for folder, count, policy in [("sequential", 89, "sequential"),
                                       ("reviewed", 86, "rule"), ("qwen", 90, "qwen")]:
             path = base / ("isaac-" + folder) / "episode.jsonl"
-            ids.add(run(node, root, path, (count, policy)))
+            ids.add(run(node, root, path, (count, policy, 64, "FAILED", "simulation_frame_budget")))
         assert len(ids) == 3
         with tempfile.TemporaryDirectory() as directory:
+            duplicate = Path(directory) / "duplicate.jsonl"
+            subprocess.run([root / ".venv/bin/python", "-I", "-B",
+                            Path(__file__).with_name("duplicate_episode.py"), root, duplicate],
+                           check=True)
+            run(node, root, duplicate, (2, "rule", 2, "STOPPED", "stale_duplicate_or_pre_feedback_frame"))
             lines = path.read_text().splitlines()
             last = json.loads(lines[-1])
             last["output"]["state"] = "FOUND"

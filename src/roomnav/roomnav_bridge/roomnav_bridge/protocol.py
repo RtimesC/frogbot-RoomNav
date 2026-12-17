@@ -33,7 +33,7 @@ def decode(lines, run_id):
     return {**summary, **base}, events
 
 
-def load_episode(root, path, timeout=60):
+def load_episode(root, path, timeout=60, *, run_id=None):
     root = Path(root).expanduser().resolve()
     python = root / ".venv/bin/python"
     if not python.is_file() or not (root / "src/roomnav/multidoor.py").is_file():
@@ -52,7 +52,7 @@ def load_episode(root, path, timeout=60):
             try:
                 with reader.makefile("rb") as stream:
                     try:
-                        summary, events = decode(iter(stream), uuid.uuid4().hex)
+                        summary, events = decode(iter(stream), run_id or uuid.uuid4().hex)
                     except StopIteration as exc:
                         raise ValueError("No verified episode (see worker stderr)") from exc
                 if proc.wait(timeout=timeout):
