@@ -89,3 +89,9 @@ VIDEO="$(realpath "$VIDEO")"
 PAIR="$PWD/src/roomnav/roomnav_bridge/test/compare_sizes.py"
 (cd "$CORE" && YOLO_OFFLINE=true .venv/bin/python -I -B "$PAIR" "$VIDEO" "$RUN/paired.jsonl" --device 0)
 ```
+
+### 重复画面回归
+
+从仓库根目录运行 `bash src/roomnav/roomnav_bridge/test/verify_duplicate.sh "$CORE" 0`（最后一项为 GPU 编号，也支持 cpu）。在本地临时目录创建无损双帧样例和两份日志。检查第二条状态携带帧号 1、源时间 0.5 秒及 STOPPED / stale_duplicate_or_pre_feedback_frame，最终通过严格回放并发布 complete。相同图像可以具有不同 PTS，重复时间戳仍由接收端拒绝。
+
+订阅验收逐条对照独立基准的目标、源时间和时钟类型，并以末条决策核验诊断终态和终止原因。单字段反例随 `test/verify.sh` 运行。

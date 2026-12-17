@@ -115,7 +115,7 @@ def main():
     config = settings(args)
     base = dict(schema="roomnav.video.v1", mode="video", run_id=uuid.uuid4().hex,
                 origin="recorded_video", policy="rule", session_id=args.session,
-                target=args.target, motion_authorized=False)
+                target=args.target.strip().upper(), motion_authorized=False)
     rclpy.init()
     node = rclpy.create_node("roomnav_video")
     status = node.create_publisher(String, "/roomnav/status", 256)

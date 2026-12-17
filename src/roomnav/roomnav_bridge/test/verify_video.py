@@ -19,19 +19,26 @@ def check(source, actual, status, diagnostics):
     assert source[0] == actual[0]
     assert [d["phase"] for d in diagnostics] == ["started", "complete"], diagnostics
     summary = diagnostics[-1]
+    final = source[-1]["output"]
+    assert summary["terminal"] == final["state"], "terminal"
+    assert summary["reason"] == final["failure_reason"], "reason"
+    assert all(d["target"] == final["target"] for d in diagnostics), "diagnostic target"
     assert summary["strict_replay"] and summary["events"] == len(status)
     assert summary["frames"] == sum(e["event"] == "frame" for e in status)
     assert all(e["mode"] == "video" and e["run_id"] == summary["run_id"]
                and e["motion_authorized"] is False for e in status + diagnostics)
-    frame_id = None
+    frame_id, source_s, clock = None, None, "unknown"
     for i, (ref, row, event) in enumerate(zip(source[1:], actual[1:], status), 1):
         assert row["input"] == ref["input"], f"Independent inference differs at event {i}"
         assert row["output"] == ref["output"], f"Decision differs at event {i}"
-        cmd = row["input"]
+        cmd = ref["input"]
         assert event["event"] == cmd["type"] and event["seq"] == i
         assert event["event_s"] == cmd["at_s"]
         if cmd["type"] == "frame":
-            frame_id = cmd["source_frame"]["frame_id"]
+            frame_id = cmd["perception"]["frame"]["frame_id"]
+            source_frame = cmd.get("source_frame")
+            source_s = source_frame["timestamp_s"] if source_frame else None
+            clock = cmd.get("capture_clock") or ("source_pts" if source_frame else "unknown")
             for k in ("source_frame", "rgb_sha256", "image_size"):
                 assert cmd[k] == event[k], (i, k)
             for k in ("detections", "ocr"):
@@ -39,8 +46,10 @@ def check(source, actual, status, diagnostics):
             for k in ("detector_s", "ocr_s"):
                 assert row["timing"][k] == event[k], (i, k)
         assert event["frame_id"] == frame_id
-        for k in ("advice", "state", "active_track", "active_landmark", "failure_reason"):
-            assert event[k] == row["output"][k], (i, k)
+        assert event["source_s"] == source_s, (i, "source_s")
+        assert event["capture_clock"] == clock, (i, "capture_clock")
+        for k in ("target", "advice", "state", "active_track", "active_landmark", "failure_reason"):
+            assert event[k] == ref["output"][k], (i, k)
     print(f"PASS {summary['frames']} frames, {len(status)} events, "
           f"{summary['ocr_frames']} frames with OCR, terminal={summary['reason']}")
 
@@ -50,6 +59,8 @@ def main():
     parser.add_argument("video", type=Path)
     parser.add_argument("reference", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--expect-duplicate-stop", action="store_true",
+                        help="Require the two-frame duplicate RGB regression scenario")
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--stride", type=int, default=15)
     parser.add_argument("--root", type=Path, default=Path.home() / "projects/room-sign-guided-navigation")
@@ -84,6 +95,16 @@ def main():
                 if process.poll() is None:
                     process.terminate()
         check(source, read_log(args.output), status, diagnostics)
+        if args.expect_duplicate_stop:
+            assert len(status) == 2
+            first, stop = status
+            assert first["rgb_sha256"] == stop["rgb_sha256"]
+            assert (first["frame_id"], first["source_s"]) == ("video_frame_00000000", 0.0)
+            assert (stop["frame_id"], stop["source_s"]) == ("video_frame_00000001", 0.5)
+            assert stop["state"] == "STOPPED"
+            assert stop["failure_reason"] == "stale_duplicate_or_pre_feedback_frame"
+            assert stop["target"] == "LSS119"
+            print("PASS duplicate RGB: frame 1 at 0.5s, STOPPED, strict replay complete")
     finally:
         node.destroy_node()
         rclpy.shutdown()
