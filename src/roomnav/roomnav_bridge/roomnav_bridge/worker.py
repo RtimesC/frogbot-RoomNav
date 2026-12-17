@@ -9,13 +9,20 @@ def project(session, row, seq):
     cmd, out = row["input"], row["output"]
     if out["motion_authorized"] is not False:
         raise ValueError("M4 replay must be observation only")
+    # A rejected frame can end the episode before M4 advances its last accepted stamp.
+    if cmd["type"] == "frame":
+        frame_id = cmd["perception"]["frame"]["frame_id"]
+        source = cmd.get("source_frame")
+        source_s = source["timestamp_s"] if source is not None else None
+        clock = cmd.get("capture_clock")
+    else:
+        frame_id = session.stamp.frame_id if session.stamp else None
+        source_s = session.last_source.timestamp_s if session.last_source else None
+        clock = session.capture_clock
     return {
         "seq": seq, "event": cmd["type"], "event_s": cmd["at_s"],
-        "frame_id": session.stamp.frame_id if session.stamp else None,
-        "capture_clock": session.capture_clock or (
-            "source_pts" if session.last_source else "unknown"
-        ),
-        "source_s": session.last_source.timestamp_s if session.last_source else None,
+        "frame_id": frame_id, "source_s": source_s,
+        "capture_clock": clock or ("source_pts" if source_s is not None else "unknown"),
         "state": out["state"], "active_track": out["active_track"],
         "active_landmark": out["active_landmark"], "advice": out["advice"],
         "failure_reason": out["failure_reason"], "motion_authorized": False,
@@ -38,7 +45,7 @@ def verify(root, path):
     header = session.records[0]
     return {
         "session_id": header["session_id"], "origin": header["origin"],
-        "target": header["target"], "policy": header["policy"],
+        "target": session.stream.target, "policy": header["policy"],
         "events": len(events), "frames": sum(e["event"] == "frame" for e in events),
         "terminal": session.state.value, "reason": session.failure,
         "worker_python": sys.version.split()[0],
