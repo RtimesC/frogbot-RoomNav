@@ -1073,3 +1073,15 @@ sudo systemctl start camera_stream.service
 - 视频流链接：`https://robotfrogboard.yoonzh.com:1985/stream.html?src=robot_cam&mode=webrtc`
 - 控制面板 Dashboard：`http://robotfrogboard.yoonzh.com:1985`
 
+## RoomNav M5.0A 离线回放（仅开发机）
+
+在 Ubuntu 22.04 + ROS 2 Humble 开发机的本仓库根目录运行。需要本地 RoomNav 源码、其 `.venv` 和三组已保存的 M4 Isaac 实验日志。默认源码路径是 `~/projects/room-sign-guided-navigation`。本段命令不启动整车。
+
+```bash
+bash src/roomnav/roomnav_bridge/test/verify.sh
+export ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=85
+source /opt/ros/humble/setup.bash && source install/setup.bash
+ros2 run roomnav_bridge replay_m4 ~/projects/room-sign-guided-navigation/outputs/m4-engineering/isaac-reviewed/episode.jsonl
+```
+
+如需接收消息，先在同一域订阅 `/roomnav/status` 和 `/roomnav/diagnostics`。详见[回放说明](../src/roomnav/roomnav_bridge/README.md)。
