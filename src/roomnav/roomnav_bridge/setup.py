@@ -16,5 +16,8 @@ setup(
     description="Read-only ROS 2 replay of verified RoomNav M4 episodes.",
     license="Proprietary",
     tests_require=["pytest"],
-    entry_points={"console_scripts": ["replay_m4 = roomnav_bridge.node:main"]},
+    entry_points={"console_scripts": [
+            "replay_m4 = roomnav_bridge.node:main",
+            "video_m4 = roomnav_bridge.video:main",
+        ]},
 )
