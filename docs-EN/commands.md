@@ -1045,6 +1045,20 @@ make kill-phones
 
 Note: This force-disconnects ALL devices from the robot connected through FrogBoard. The server will restart automatically after 3 seconds.
 
+## D455f camera riser draft (offline)
+
+From the repository root, open the [mount study](../hardware/d455f-gimbal/README.md) in Blender 5.2. Scenes 06 and 07 compare two scanner positions. LiDAR occlusion remains unresolved.
+
+```sh
+blender hardware/d455f-gimbal/Frogbot_F02.blend
+```
+
+Check all nine scenes, file browser directories and external references in background mode. Recast rays against the assembly meshes in scenes 02–07 and compare with stored counts in 06 and 07. Also scan the decompressed file for local paths left in unused directory bytes.
+
+```sh
+blender -b hardware/d455f-gimbal/Frogbot_F02.blend --python-exit-code 1 --python hardware/d455f-gimbal/source/verify_blend.py
+```
+
 ## WebRTC Camera Stream (RealSense D455f)
 
 ### Initial Setup
