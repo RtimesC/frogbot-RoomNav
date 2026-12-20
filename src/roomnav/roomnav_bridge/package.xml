@@ -5,7 +5,6 @@
   <description>Read-only ROS 2 replay of verified RoomNav M4 episodes.</description>
   <maintainer email="140331691+sceneeeee@users.noreply.github.com">sceneeeee</maintainer>
   <license>Proprietary</license>
-  <buildtool_depend>ament_python</buildtool_depend>
   <exec_depend>rclpy</exec_depend>
   <exec_depend>std_msgs</exec_depend>
   <test_depend>python3-pytest</test_depend>
