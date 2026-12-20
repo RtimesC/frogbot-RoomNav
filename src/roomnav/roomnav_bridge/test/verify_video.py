@@ -25,8 +25,15 @@ def check(source, actual, status, diagnostics):
     assert all(d["target"] == final["target"] for d in diagnostics), "diagnostic target"
     assert summary["strict_replay"] and summary["events"] == len(status)
     assert summary["frames"] == sum(e["event"] == "frame" for e in status)
-    assert all(e["mode"] == "video" and e["run_id"] == summary["run_id"]
-               and e["motion_authorized"] is False for e in status + diagnostics)
+    expected = dict(session_id=source[0]["session_id"], schema="roomnav.video.v1",
+                    origin="recorded_video", policy="rule", mode="video", run_id=summary["run_id"])
+    assert expected["run_id"], "run_id"
+    for topic, messages in (("status", status), ("diagnostics", diagnostics)):
+        for index, message in enumerate(messages):
+            for field, value in expected.items():
+                assert message[field] == value, (topic, index, field)
+            assert message["motion_authorized"] is False, (topic, index, "motion_authorized")
+    ocr_frames = 0
     frame_id, source_s, clock = None, None, "unknown"
     for i, (ref, row, event) in enumerate(zip(source[1:], actual[1:], status), 1):
         assert row["input"] == ref["input"], f"Independent inference differs at event {i}"
@@ -35,6 +42,8 @@ def check(source, actual, status, diagnostics):
         assert event["event"] == cmd["type"] and event["seq"] == i
         assert event["event_s"] == cmd["at_s"]
         if cmd["type"] == "frame":
+            if any(item["readings"] for item in cmd["perception"]["ocr"]):
+                ocr_frames += 1
             frame_id = cmd["perception"]["frame"]["frame_id"]
             source_frame = cmd.get("source_frame")
             source_s = source_frame["timestamp_s"] if source_frame else None
@@ -50,6 +59,7 @@ def check(source, actual, status, diagnostics):
         assert event["capture_clock"] == clock, (i, "capture_clock")
         for k in ("target", "advice", "state", "active_track", "active_landmark", "failure_reason"):
             assert event[k] == ref["output"][k], (i, k)
+    assert summary["ocr_frames"] == ocr_frames, "ocr_frames"
     print(f"PASS {summary['frames']} frames, {len(status)} events, "
           f"{summary['ocr_frames']} frames with OCR, terminal={summary['reason']}")
 
