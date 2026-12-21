@@ -1068,3 +1068,16 @@ sudo systemctl start camera_stream.service
 
 - Stream URL: `https://robotfrogboard.yoonzh.com:1985/stream.html?src=robot_cam&mode=webrtc`
 - Dashboard: `http://robotfrogboard.yoonzh.com:1985`
+
+## RoomNav M5.0A offline replay (development host only)
+
+Run from this repository's root on Ubuntu 22.04 with ROS 2 Humble. The test requires a local RoomNav checkout (default `~/projects/room-sign-guided-navigation`), its `.venv` and three saved M4 Isaac episodes. These commands do not launch the vehicle.
+
+```bash
+bash src/roomnav/roomnav_bridge/test/verify.sh
+export ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=85
+source /opt/ros/humble/setup.bash && source install/setup.bash
+ros2 run roomnav_bridge replay_m4 ~/projects/room-sign-guided-navigation/outputs/m4-engineering/isaac-reviewed/episode.jsonl
+```
+
+To receive messages, subscribe to `/roomnav/status` and `/roomnav/diagnostics` in the same domain before replay. See the [package guide](../src/roomnav/roomnav_bridge/README.md).
