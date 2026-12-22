@@ -1,0 +1,4 @@
+*.blend[0-9]*
+parts/*.stl
+views/*-car.png
+views/A-heights.png

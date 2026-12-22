@@ -1,0 +1,44 @@
+{
+  "slope_deg": 18,
+  "adapter_center_thickness": 18,
+  "adapter_top_above_ground": 332,
+  "vehicle_slot_pitch": 148,
+  "head_pitch_x": 120,
+  "head_pitch_y": 42,
+  "camera_hole_pitch": 95,
+  "axis_y": -4,
+  "axis_z": 37,
+  "A_pitch_deg": 15,
+  "B_pitch_deg": 10,
+  "lidar_xyz_ground": [
+    -120,
+    275,
+    447
+  ],
+  "lidar_lower_deg": -7,
+  "lidar_upper_deg": 52,
+  "lifts": [
+    80,
+    150
+  ],
+  "lower_thickness": 8,
+  "upper_thickness": 10,
+  "column_centers": [
+    -35,
+    35
+  ],
+  "column_bolts": [
+    [
+      -14.8,
+      -14
+    ],
+    [
+      14.8,
+      -14
+    ],
+    [
+      0,
+      19
+    ]
+  ]
+}

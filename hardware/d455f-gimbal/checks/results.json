@@ -1,0 +1,2318 @@
+{
+  "inputs": {
+    "slope_deg": 18,
+    "adapter_center_thickness": 18,
+    "adapter_top_above_ground": 332,
+    "vehicle_slot_pitch": 148,
+    "head_pitch_x": 120,
+    "head_pitch_y": 42,
+    "camera_hole_pitch": 95,
+    "axis_y": -4,
+    "axis_z": 37,
+    "A_pitch_deg": 15,
+    "B_pitch_deg": 10,
+    "lidar_xyz_ground": [
+      -120,
+      275,
+      447
+    ],
+    "lidar_lower_deg": -7,
+    "lidar_upper_deg": 52,
+    "lifts": [
+      80,
+      150
+    ],
+    "lower_thickness": 8,
+    "upper_thickness": 10,
+    "column_centers": [
+      -35,
+      35
+    ],
+    "column_bolts": [
+      [
+        -14.8,
+        -14
+      ],
+      [
+        14.8,
+        -14
+      ],
+      [
+        0,
+        19
+      ]
+    ]
+  },
+  "min_slot_to_counterbore_mm": {
+    "R1_Foot": 2.2,
+    "R2_Cap": 2.2
+  },
+  "parts": {
+    "00_Slope_shoe": {
+      "size_mm": [
+        182.0,
+        68.0,
+        28.671
+      ],
+      "volume_cm3": 199.44,
+      "closed": true
+    },
+    "A1_Fixed_head": {
+      "size_mm": [
+        178.0,
+        64.0,
+        46.096
+      ],
+      "volume_cm3": 104.75,
+      "closed": true
+    },
+    "B1_Fork": {
+      "size_mm": [
+        178.0,
+        64.0,
+        50.067
+      ],
+      "volume_cm3": 92.57,
+      "closed": true
+    },
+    "B2_Tilt_carrier": {
+      "size_mm": [
+        148.0,
+        33.396,
+        27.729
+      ],
+      "volume_cm3": 31.32,
+      "closed": true
+    },
+    "R1_Foot": {
+      "size_mm": [
+        178.0,
+        64.0,
+        8.0
+      ],
+      "volume_cm3": 83.16,
+      "closed": true
+    },
+    "R2_Cap": {
+      "size_mm": [
+        178.0,
+        64.0,
+        10.0
+      ],
+      "volume_cm3": 105.47,
+      "closed": true
+    },
+    "R80_Column": {
+      "size_mm": [
+        40.0,
+        57.0,
+        62.0
+      ],
+      "volume_cm3": 82.67,
+      "closed": true
+    },
+    "R150_Column": {
+      "size_mm": [
+        40.0,
+        57.0,
+        132.0
+      ],
+      "volume_cm3": 172.52,
+      "closed": true
+    }
+  },
+  "configurations": [
+    {
+      "version": "A",
+      "lift_mm": 80,
+      "axis_ground_mm": 449,
+      "min_gap_mm": -61.72,
+      "min_if_scanner_lifted_equally_mm": 18.28,
+      "scan_conflict": true,
+      "poses": [
+        {
+          "pitch": 15,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -49.827,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -61.72,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -61.72,
+          "min_gap_minus9_mm": -73.886
+        }
+      ]
+    },
+    {
+      "version": "B",
+      "lift_mm": 80,
+      "axis_ground_mm": 449,
+      "min_gap_mm": -62.895,
+      "min_if_scanner_lifted_equally_mm": 17.104999999999997,
+      "scan_conflict": true,
+      "poses": [
+        {
+          "pitch": 0,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -58.904,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -55.52,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -58.904,
+          "min_gap_minus9_mm": -71.198
+        },
+        {
+          "pitch": 1,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -59.128,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -55.229,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -59.128,
+          "min_gap_minus9_mm": -71.414
+        },
+        {
+          "pitch": 2,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -59.347,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.934,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -59.347,
+          "min_gap_minus9_mm": -71.626
+        },
+        {
+          "pitch": 3,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -59.561,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.727,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -59.561,
+          "min_gap_minus9_mm": -71.832
+        },
+        {
+          "pitch": 4,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -59.771,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.728,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -59.771,
+          "min_gap_minus9_mm": -72.033
+        },
+        {
+          "pitch": 5,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -59.975,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.727,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -59.975,
+          "min_gap_minus9_mm": -72.229
+        },
+        {
+          "pitch": 6,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -60.173,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.727,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -60.173,
+          "min_gap_minus9_mm": -72.42
+        },
+        {
+          "pitch": 7,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -60.367,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.728,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -60.367,
+          "min_gap_minus9_mm": -72.605
+        },
+        {
+          "pitch": 8,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -60.555,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.725,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -60.555,
+          "min_gap_minus9_mm": -72.785
+        },
+        {
+          "pitch": 9,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -60.738,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.727,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -60.738,
+          "min_gap_minus9_mm": -72.959
+        },
+        {
+          "pitch": 10,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -60.916,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.726,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -60.916,
+          "min_gap_minus9_mm": -73.127
+        },
+        {
+          "pitch": 11,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -61.088,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.726,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -61.088,
+          "min_gap_minus9_mm": -73.291
+        },
+        {
+          "pitch": 12,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -61.254,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.727,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -61.254,
+          "min_gap_minus9_mm": -73.448
+        },
+        {
+          "pitch": 13,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -61.415,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.724,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -61.415,
+          "min_gap_minus9_mm": -73.6
+        },
+        {
+          "pitch": 14,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -61.571,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.727,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -61.571,
+          "min_gap_minus9_mm": -73.746
+        },
+        {
+          "pitch": 15,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -61.72,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.726,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -61.72,
+          "min_gap_minus9_mm": -73.886
+        },
+        {
+          "pitch": 16,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -61.864,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.725,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -61.864,
+          "min_gap_minus9_mm": -74.021
+        },
+        {
+          "pitch": 17,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -62.002,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.726,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -62.002,
+          "min_gap_minus9_mm": -74.149
+        },
+        {
+          "pitch": 18,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -62.134,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.724,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -62.134,
+          "min_gap_minus9_mm": -74.272
+        },
+        {
+          "pitch": 19,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -62.261,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.726,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -62.261,
+          "min_gap_minus9_mm": -74.389
+        },
+        {
+          "pitch": 20,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -62.381,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.725,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -62.381,
+          "min_gap_minus9_mm": -74.5
+        },
+        {
+          "pitch": 21,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -62.496,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.724,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -62.496,
+          "min_gap_minus9_mm": -74.605
+        },
+        {
+          "pitch": 22,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -62.605,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.725,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -62.605,
+          "min_gap_minus9_mm": -74.703
+        },
+        {
+          "pitch": 23,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -62.707,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.723,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -62.707,
+          "min_gap_minus9_mm": -74.796
+        },
+        {
+          "pitch": 24,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -62.804,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.725,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -62.804,
+          "min_gap_minus9_mm": -74.883
+        },
+        {
+          "pitch": 25,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -9.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": 5.957,
+              "vertices_inside_scan_band": false
+            },
+            "column35": {
+              "below_lower_edge_mm": 2.519,
+              "vertices_inside_scan_band": false
+            },
+            "head": {
+              "below_lower_edge_mm": -57.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -62.895,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -54.724,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -62.895,
+          "min_gap_minus9_mm": -74.963
+        }
+      ]
+    },
+    {
+      "version": "A",
+      "lift_mm": 150,
+      "axis_ground_mm": 519,
+      "min_gap_mm": -131.72,
+      "min_if_scanner_lifted_equally_mm": 18.28,
+      "scan_conflict": true,
+      "poses": [
+        {
+          "pitch": 15,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -119.827,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -131.72,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -131.72,
+          "min_gap_minus9_mm": -143.886
+        }
+      ]
+    },
+    {
+      "version": "B",
+      "lift_mm": 150,
+      "axis_ground_mm": 519,
+      "min_gap_mm": -132.895,
+      "min_if_scanner_lifted_equally_mm": 17.10499999999999,
+      "scan_conflict": true,
+      "poses": [
+        {
+          "pitch": 0,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -128.904,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -125.52,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -128.904,
+          "min_gap_minus9_mm": -141.198
+        },
+        {
+          "pitch": 1,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -129.128,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -125.229,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -129.128,
+          "min_gap_minus9_mm": -141.414
+        },
+        {
+          "pitch": 2,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -129.347,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.934,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -129.347,
+          "min_gap_minus9_mm": -141.626
+        },
+        {
+          "pitch": 3,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -129.561,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.727,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -129.561,
+          "min_gap_minus9_mm": -141.832
+        },
+        {
+          "pitch": 4,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -129.771,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.728,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -129.771,
+          "min_gap_minus9_mm": -142.033
+        },
+        {
+          "pitch": 5,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -129.975,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.727,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -129.975,
+          "min_gap_minus9_mm": -142.229
+        },
+        {
+          "pitch": 6,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -130.173,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.727,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -130.173,
+          "min_gap_minus9_mm": -142.42
+        },
+        {
+          "pitch": 7,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -130.367,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.728,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -130.367,
+          "min_gap_minus9_mm": -142.605
+        },
+        {
+          "pitch": 8,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -130.555,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.725,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -130.555,
+          "min_gap_minus9_mm": -142.785
+        },
+        {
+          "pitch": 9,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -130.738,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.727,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -130.738,
+          "min_gap_minus9_mm": -142.959
+        },
+        {
+          "pitch": 10,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -130.916,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.726,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -130.916,
+          "min_gap_minus9_mm": -143.127
+        },
+        {
+          "pitch": 11,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -131.088,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.726,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -131.088,
+          "min_gap_minus9_mm": -143.291
+        },
+        {
+          "pitch": 12,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -131.254,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.727,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -131.254,
+          "min_gap_minus9_mm": -143.448
+        },
+        {
+          "pitch": 13,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -131.415,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.724,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -131.415,
+          "min_gap_minus9_mm": -143.6
+        },
+        {
+          "pitch": 14,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -131.571,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.727,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -131.571,
+          "min_gap_minus9_mm": -143.746
+        },
+        {
+          "pitch": 15,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -131.72,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.726,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -131.72,
+          "min_gap_minus9_mm": -143.886
+        },
+        {
+          "pitch": 16,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -131.864,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.725,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -131.864,
+          "min_gap_minus9_mm": -144.021
+        },
+        {
+          "pitch": 17,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -132.002,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.726,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -132.002,
+          "min_gap_minus9_mm": -144.149
+        },
+        {
+          "pitch": 18,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -132.134,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.724,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -132.134,
+          "min_gap_minus9_mm": -144.272
+        },
+        {
+          "pitch": 19,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -132.261,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.726,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -132.261,
+          "min_gap_minus9_mm": -144.389
+        },
+        {
+          "pitch": 20,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -132.381,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.725,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -132.381,
+          "min_gap_minus9_mm": -144.5
+        },
+        {
+          "pitch": 21,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -132.496,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.724,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -132.496,
+          "min_gap_minus9_mm": -144.605
+        },
+        {
+          "pitch": 22,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -132.605,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.725,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -132.605,
+          "min_gap_minus9_mm": -144.703
+        },
+        {
+          "pitch": 23,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -132.707,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.723,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -132.707,
+          "min_gap_minus9_mm": -144.796
+        },
+        {
+          "pitch": 24,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -132.804,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.725,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -132.804,
+          "min_gap_minus9_mm": -144.883
+        },
+        {
+          "pitch": 25,
+          "max_intersection_mm3": 0.0,
+          "nominal": {
+            "shoe": {
+              "below_lower_edge_mm": 69.946,
+              "vertices_inside_scan_band": false
+            },
+            "foot": {
+              "below_lower_edge_mm": 62.21,
+              "vertices_inside_scan_band": false
+            },
+            "cap": {
+              "below_lower_edge_mm": -79.79,
+              "vertices_inside_scan_band": true
+            },
+            "column-35": {
+              "below_lower_edge_mm": -64.043,
+              "vertices_inside_scan_band": true
+            },
+            "column35": {
+              "below_lower_edge_mm": -67.481,
+              "vertices_inside_scan_band": true
+            },
+            "head": {
+              "below_lower_edge_mm": -127.434,
+              "vertices_inside_scan_band": true
+            },
+            "camera": {
+              "below_lower_edge_mm": -132.895,
+              "vertices_inside_scan_band": true
+            },
+            "carrier": {
+              "below_lower_edge_mm": -124.724,
+              "vertices_inside_scan_band": true
+            }
+          },
+          "min_gap_mm": -132.895,
+          "min_gap_minus9_mm": -144.963
+        }
+      ]
+    }
+  ]
+}

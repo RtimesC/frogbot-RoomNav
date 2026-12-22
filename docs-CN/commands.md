@@ -1049,6 +1049,20 @@ make kill-phones
 
 注意：这会强制断开所有通过 FrogBoard 连接到机器人的设备。服务器将在 3 秒后自动重启。
 
+## D455f 增高云台初稿（离线）
+
+在仓库根目录用 Blender 5.2 查看[增高方案与雷达遮挡对照](../hardware/d455f-gimbal/README.md)。场景 06 和 07 比较两种雷达位置。遮挡问题尚未解决。
+
+```sh
+blender hardware/d455f-gimbal/Frogbot_F02.blend
+```
+
+在后台检查九个场景、文件浏览器目录和外部引用。从场景 02–07 的装配网格重算射线，对照 06、07 的保存值。另需解压扫描文件，确认目录字段末尾没有残留的本机路径。
+
+```sh
+blender -b hardware/d455f-gimbal/Frogbot_F02.blend --python-exit-code 1 --python hardware/d455f-gimbal/source/verify_blend.py
+```
+
 ## WebRTC 相机图传 (RealSense D455f)
 
 ### 初始设置

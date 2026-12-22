@@ -1,0 +1,7 @@
+{
+  "camera_lift": 80,
+  "scanner_shift": 0,
+  "sampled_rays": 180,
+  "hit_rays": 36,
+  "scope": "camera + mounts only, selected front azimuths 6-44 deg, elevations -7 to 24 deg, not coverage or percentage"
+}
